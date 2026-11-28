@@ -1,0 +1,116 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// ==============================
+//         KELAS INDUK
+// ==============================
+class Obat {
+protected:
+    string kodeObat;
+    string namaObat;
+    double harga;
+    int stok;
+    string tanggalKadaluarsa;
+
+public:
+    void inputData() {
+        cout << "Masukkan Kode Obat       : ";
+        getline(cin, kodeObat);
+
+        cout << "Masukkan Nama Obat       : ";
+        getline(cin, namaObat);
+
+        cout << "Masukkan Harga Obat      : Rp";
+        cin >> harga;
+
+        cout << "Masukkan Stok Obat       : ";
+        cin >> stok;
+        cin.ignore();
+
+        cout << "Tanggal Kadaluarsa       : ";
+        getline(cin, tanggalKadaluarsa);
+    }
+
+    void tampilData() {
+        cout << "\nKode Obat          : " << kodeObat;
+        cout << "\nNama Obat          : " << namaObat;
+        cout << "\nHarga Obat         : Rp" << harga;
+        cout << "\nStok Obat          : " << stok;
+        cout << "\nTanggal Kadaluarsa : " << tanggalKadaluarsa;
+    }
+};
+
+// ==============================
+//      KELAS TURUNAN 1
+// ==============================
+class ObatTablet : public Obat {
+public:
+    void tampilTablet() {
+        cout << "\n\n===== DATA OBAT TABLET =====";
+        tampilData();
+        cout << "\nJenis Obat         : Tablet";
+    }
+};
+
+// ==============================
+//      KELAS TURUNAN 2
+// ==============================
+class ObatSirup : public Obat {
+public:
+    void tampilSirup() {
+        cout << "\n\n===== DATA OBAT SIRUP =====";
+        tampilData();
+        cout << "\nJenis Obat         : Sirup";
+    }
+};
+
+// ==============================
+//       PROGRAM UTAMA
+// ==============================
+int main() {
+
+    ObatTablet tablet;
+    ObatSirup sirup;
+
+    string namaKasir;
+    string tanggalPembelian;
+
+    cout << "====================================";
+    cout << "\n          DAMAY APOTEK";
+    cout << "\n====================================";
+
+    cout << "\n\nMasukkan Nama Kasir      : ";
+    getline(cin, namaKasir);
+
+    cout << "Masukkan Tanggal Pembelian: ";
+    getline(cin, tanggalPembelian);
+
+    cout << "\n====================================";
+    cout << "\n       INPUT DATA OBAT";
+    cout << "\n====================================";
+
+    cout << "\n\nINPUT OBAT TABLET\n";
+    tablet.inputData();
+
+    cout << "\n\nINPUT OBAT SIRUP\n";
+    sirup.inputData();
+
+    cout << "\n\n====================================";
+    cout << "\n          DAMAY APOTEK";
+    cout << "\n       DATA PEMBELIAN OBAT";
+    cout << "\n====================================";
+
+    cout << "\nNama Kasir          : " << namaKasir;
+    cout << "\nTanggal Pembelian   : " << tanggalPembelian;
+
+    tablet.tampilTablet();
+    sirup.tampilSirup();
+
+    cout << "\n\n====================================";
+    cout << "\n       TERIMA KASIH";
+    cout << "\n          DAMAY APOTEK";
+    cout << "\n====================================";
+
+    return 0;
+}
